@@ -100,15 +100,43 @@ main {
   margin: 0.5rem 1rem 0;
 }
 .work-tabs .tab {
+  /* Filmstreifen-Ton: warm (Gruppe B, Standard) */
+  --film-bg: #2b2723;
+  --film-hover: #35302a;
+  --film-accent: var(--amber);
+  --film-glow: rgba(201, 138, 45, 0.35);
+  --film-src: rgba(241, 233, 214, 0.08);
+  --film-text: rgba(241, 233, 214, 0.72);
+  --film-text-bright: var(--paper-card);
   border: 1px solid rgba(0, 0, 0, 0.45);
-  background: #2b2723;
+  background: var(--film-bg);
   padding: 1.05rem 1.3rem;
   border-radius: 3px;
   font-size: 0.95rem;
   cursor: pointer;
-  color: rgba(241, 233, 214, 0.72);
+  color: var(--film-text);
   font-family: inherit;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+/* Gruppe A: warmes Orange auf demselben Filmstreifen */
+.work-tabs .tab.grp-a {
+  --film-bg: #57301a;
+  --film-hover: #653a20;
+  --film-accent: #e8842c;
+  --film-glow: rgba(232, 132, 44, 0.4);
+  --film-src: rgba(240, 200, 160, 0.14);
+  --film-text: rgba(250, 240, 228, 0.78);
+  --film-text-bright: #fdf6ec;
+}
+/* Gruppe Indigo: tiefes Violett-Indigo auf demselben Filmstreifen */
+.work-tabs .tab.grp-indigo {
+  --film-bg: #2b2242;
+  --film-hover: #352b52;
+  --film-accent: #9a7fd4;
+  --film-glow: rgba(154, 127, 212, 0.38);
+  --film-src: rgba(180, 160, 220, 0.12);
+  --film-text: rgba(230, 226, 245, 0.72);
+  --film-text-bright: #efeaf7;
 }
 /* Super 8: Perforationsloecher oben und unten */
 .work-tabs .tab::before,
@@ -177,7 +205,7 @@ main {
   font-style: normal;
   padding: 0.08rem 0.5rem;
   border-radius: 0.6rem;
-  background: rgba(241, 233, 214, 0.08);
+  background: var(--film-src);
 }
 .work-tabs .tab-src svg {
   width: 1.25em;
@@ -191,23 +219,19 @@ main {
   opacity: 0.8;
 }
 .work-tabs .tab:hover {
-  background: #35302a;
-  color: var(--paper-card);
+  background: var(--film-hover);
+  color: var(--film-text-bright);
 }
 .work-tabs .tab.active {
-  border-color: var(--amber);
-  color: var(--paper-card);
-  box-shadow: 0 0 0.55rem rgba(201, 138, 45, 0.35);
+  border-color: var(--film-accent);
+  color: var(--film-text-bright);
+  box-shadow: 0 0 0.55rem var(--film-glow);
   font-weight: 600;
 }
 .work-tabs .tab.active .tab-src {
   font-weight: 400;
 }
 
-/* Physik-Tabs: kühler Schiefer-Ton statt Bernstein */
-.work-tabs .tab.phys .tab-src {
-  background: rgba(160, 180, 210, 0.10);
-}
 
 /* Tabs */
 .lang-tabs {
@@ -242,6 +266,25 @@ main {
 .abstract p {
   margin: 0;
   font-size: 1.02rem;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+/* Porträt unter dem Abstract */
+figure.portrait {
+  max-width: 22rem;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+figure.portrait img {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: 0 3px 12px rgba(60, 50, 35, 0.18);
+}
+figure.portrait figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
   color: var(--ink-soft);
   font-style: italic;
 }
