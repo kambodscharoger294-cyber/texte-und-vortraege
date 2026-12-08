@@ -1,0 +1,457 @@
+/* Kachel-Version des Dokumente-Site – Aquarell-Design:
+   Papierweiß, verblühende Wasserfarben, wolkige Kanten.
+   Farbcodes wie im Original (drei Gruppen), aber aquarellartig:
+   warm-aprikot, himmelblau und lavendel – je Gruppe eine eigene Waschung. */
+
+:root {
+  --paper: #fdfcf8;
+  --ink: #4b4653;
+  --ink-soft: #7a7583;
+  --radius: 12px;
+
+  /* Gruppen-Waschungen: rgb-Tripel + Pigmentfarbe */
+  --wash-rgb: 205, 150, 110;      /* aprikot (Standard) */
+  --wash-accent: #a85a2e;
+
+  --wash-a-rgb: 130, 170, 195;    /* himmelblau (Gruppe A) */
+  --wash-a-accent: #3d6b85;
+
+  --wash-i-rgb: 165, 140, 205;    /* lavendel (Qigong-Kreis) */
+  --wash-i-accent: #63489c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  background-color: var(--paper);
+  /* großzügige Aquarell-Waschungen auf dem Blatt */
+  background-image:
+    radial-gradient(ellipse at 10% 15%, rgba(215, 165, 120, 0.26) 0%, transparent 42%),
+    radial-gradient(ellipse at 90% 12%, rgba(150, 190, 215, 0.24) 0%, transparent 40%),
+    radial-gradient(ellipse at 12% 82%, rgba(175, 150, 215, 0.22) 0%, transparent 42%),
+    radial-gradient(ellipse at 88% 85%, rgba(225, 160, 135, 0.22) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 48%, rgba(255, 255, 255, 0.65) 0%, transparent 70%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, .num {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- Kopfbereich ---------- */
+.site-header {
+  text-align: center;
+  padding: 3rem 1rem 1rem;
+}
+.site-header h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  letter-spacing: 0.01em;
+}
+.site-header h1::after {
+  content: "";
+  display: block;
+  width: 11rem;
+  height: 3px;
+  margin: 0.9rem auto 0;
+  border-radius: 2px;
+  background:
+    linear-gradient(90deg, transparent, rgba(205,150,110,.5) 20%, rgba(130,170,195,.5) 55%, rgba(165,140,205,.5) 80%, transparent);
+}
+
+/* ---------- Sprungnavi oben ---------- */
+.tile-nav {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.tile-nav a {
+  font-size: 0.78rem;
+  text-decoration: none;
+  border-radius: 1rem;
+  padding: 0.15rem 0.7rem;
+  color: var(--ink);
+  background: rgba(var(--wash-rgb), 0.16);
+  border: 1px solid rgba(var(--wash-rgb), 0.30);
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.tile-nav a:hover {
+  background: rgba(var(--wash-rgb), 0.28);
+  box-shadow: 0 2px 8px rgba(var(--wash-rgb), 0.25);
+}
+.tile-nav a.nav-grp-a {
+  background: rgba(var(--wash-a-rgb), 0.16);
+  border-color: rgba(var(--wash-a-rgb), 0.30);
+}
+.tile-nav a.nav-grp-a:hover {
+  background: rgba(var(--wash-a-rgb), 0.28);
+  box-shadow: 0 2px 8px rgba(var(--wash-a-rgb), 0.25);
+}
+.tile-nav a.nav-grp-indigo {
+  background: rgba(var(--wash-i-rgb), 0.16);
+  border-color: rgba(var(--wash-i-rgb), 0.30);
+}
+.tile-nav a.nav-grp-indigo:hover {
+  background: rgba(var(--wash-i-rgb), 0.28);
+  box-shadow: 0 2px 8px rgba(var(--wash-i-rgb), 0.25);
+}
+
+/* ---------- Kachel-Raster: eine Spalte über die Seitenbreite, mit Rand ---------- */
+.kacheln {
+  margin: 0 auto;
+  padding: 1rem 3vw 3rem;
+}
+
+/* ---------- Die einzelne Kachel: Aquarellkarte ---------- */
+.kachel {
+  /* Farbschema pro Kachel (Standard: aprikot) */
+  --tile-accent: var(--wash-accent);
+  --tile-wash: var(--wash-rgb);
+
+  display: block;
+  margin: 0 0 2.2rem;
+  border-radius: 14px 10px 16px 12px;   /* unregelmäßig, wie ein Aquarellrand */
+  padding: 1.4rem 1.6rem 0.6rem;
+  color: var(--ink);
+  border: 1px solid rgba(var(--tile-wash), 0.28);
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(var(--tile-wash), 0.42) 0%, transparent 52%),
+    radial-gradient(ellipse at 85% 22%, rgba(var(--tile-wash), 0.20) 0%, transparent 46%),
+    radial-gradient(ellipse at 22% 88%, rgba(var(--tile-wash), 0.19) 0%, transparent 50%),
+    radial-gradient(ellipse at 78% 65%, rgba(var(--tile-wash), 0.32) 0%, transparent 48%),
+    #fefdf9;
+  box-shadow: 0 6px 22px rgba(var(--tile-wash), 0.16);
+}
+.kachel.grp-a {
+  --tile-accent: var(--wash-a-accent);
+  --tile-wash: var(--wash-a-rgb);
+}
+.kachel.grp-indigo {
+  --tile-accent: var(--wash-i-accent);
+  --tile-wash: var(--wash-i-rgb);
+}
+
+.kachel > h2 {
+  font-size: 1.35rem;
+  text-align: center;
+  margin: 0 0 0.8rem;
+}
+.kachel .byline {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  margin-top: 0.2rem;
+}
+.kachel > h2::after {
+  content: "";
+  display: block;
+  width: 7rem;
+  height: 2px;
+  margin: 0.7rem auto 0;
+  border-radius: 2px;
+  background: rgba(var(--tile-wash), 0.75);
+}
+
+/* Badges aus der alten Tab-Navigation */
+.kachel .badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 0 0 1.1rem;
+}
+.kachel .badge {
+  font-size: 0.72rem;
+  color: var(--ink);
+  border: 1px solid rgba(var(--tile-wash), 0.35);
+  border-radius: 0.8rem;
+  padding: 0.1rem 0.6rem;
+  background: rgba(var(--tile-wash), 0.14);
+  white-space: nowrap;
+}
+
+/* „Link kopieren“-Button: dezent und klein */
+.kachel .copy-link {
+  font-size: 0.62rem;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1px solid rgba(var(--tile-wash), 0.35);
+  border-radius: 0.8rem;
+  padding: 0.02rem 0.45rem;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.15s, border-color 0.15s, color 0.15s;
+}
+.kachel .copy-link:hover {
+  opacity: 1;
+  color: var(--ink);
+  border-color: var(--tile-accent);
+}
+
+/* ---------- Sprach-Subtabs innerhalb einer Kachel ---------- */
+.lang-subtabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0 0 1.1rem;
+  border-bottom: 1px solid rgba(var(--tile-wash), 0.25);
+}
+.lang-subtabs .subtab {
+  border: none;
+  background: transparent;
+  padding: 0.35rem 1.2rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: var(--ink-soft);
+  font-family: inherit;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.lang-subtabs .subtab.active {
+  color: var(--ink);
+  border-bottom-color: var(--tile-accent);
+  font-weight: 600;
+}
+.lang-subtabs .subtab:hover { color: var(--ink); }
+
+/* Ausklappbarer Kachel-Inhalt unterhalb des Abstracts */
+.tile-inhalt { margin: 0; }
+.tile-inhalt summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  width: fit-content;
+  margin: 0 auto 1.2rem;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  color: var(--ink);
+  border: 1px solid rgba(var(--tile-wash), 0.4);
+  background: rgba(var(--tile-wash), 0.12);
+  padding: 0.3rem 1.2rem;
+  border-radius: 1rem;
+  transition: background 0.15s;
+}
+.tile-inhalt summary::-webkit-details-marker { display: none; }
+.tile-inhalt summary::after {
+  content: "▾";
+  font-size: 0.8em;
+}
+.tile-inhalt[open] summary::after { content: "▴"; }
+.tile-inhalt summary:hover {
+  background: rgba(var(--tile-wash), 0.24);
+}
+
+/* Mehrsprachige Kacheln: nur der aktive Sprachblock ist sichtbar */
+.multi-lang .lang-block { display: none; }
+.multi-lang .lang-block.active { display: block; }
+
+/* ---------- Ziel-Kachel hervorheben (bei Direktlink) ---------- */
+.kachel:target {
+  box-shadow:
+    0 0 0 3px rgba(var(--tile-wash), 0.55),
+    0 0 1.4rem rgba(var(--tile-wash), 0.40),
+    0 6px 22px rgba(var(--tile-wash), 0.16);
+}
+
+/* ---------- Inhaltselemente ---------- */
+.abstract {
+  max-width: 38rem;
+  margin: 0 auto 1.6rem;
+  text-align: center;
+}
+.abstract p {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+.abstract p::before,
+.abstract p::after {
+  content: "";
+  display: block;
+  width: 2.2rem;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(var(--tile-wash), 0.7);
+  margin: 1.1rem auto;
+}
+
+figure.portrait {
+  max-width: 20rem;
+  margin: 0 auto 1.6rem;
+  text-align: center;
+}
+figure.portrait img {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid rgba(var(--tile-wash), 0.35);
+  box-shadow: 0 4px 14px rgba(var(--tile-wash), 0.20);
+}
+figure.portrait figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(var(--tile-wash), 0.30);
+  border-radius: var(--radius);
+  padding: 1.3rem 1.5rem;
+  margin-bottom: 1.3rem;
+  box-shadow: 0 3px 10px rgba(var(--tile-wash), 0.10);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.card .links { order: 10; margin-top: 1rem; }
+.card .pdf-view { order: 5; }
+.card .infographic { order: 6; }
+.card .num {
+  position: absolute;
+  top: 1rem;
+  right: 1.3rem;
+  font-size: 2rem;
+  font-weight: 600;
+  color: rgba(var(--tile-wash), 0.55);
+  line-height: 1;
+}
+.card h3 {
+  margin: 0 0 0.9rem;
+  padding-right: 3.6rem;
+  font-size: 1.1rem;
+}
+.card.standalone { border-left: 3px solid rgba(var(--tile-wash), 0.7); }
+
+audio {
+  width: 100%;
+  height: 40px;
+  margin-bottom: 0.9rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.btn {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  text-decoration: none;
+  border: 1px solid rgba(var(--tile-wash), 0.4);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.5);
+  transition: background 0.15s, border-color 0.15s;
+}
+.btn:hover {
+  background: rgba(var(--tile-wash), 0.18);
+  border-color: var(--tile-accent);
+}
+.btn.read {
+  background: var(--tile-accent);
+  color: #fffdf8;
+  border-color: var(--tile-accent);
+  font-weight: 600;
+}
+.btn.read:hover { filter: brightness(1.08); }
+
+.hint {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  margin: 0 0 0.9rem;
+}
+
+/* PDF-Anzeige & Infografik als zusammenklappbare Details */
+.pdf-view, .infographic { margin-top: 1rem; }
+.pdf-view summary,
+.infographic summary {
+  cursor: pointer;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+.pdf-view summary:hover,
+.infographic summary:hover { color: var(--ink); }
+.pdf-view iframe {
+  display: block;
+  width: 100%;
+  height: 70vh;
+  margin-top: 0.8rem;
+  border: 1px solid rgba(var(--tile-wash), 0.35);
+  border-radius: 8px;
+  background: #fff;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .pdf-view { display: none; }
+}
+
+.infographic img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-top: 0.8rem;
+  border: 1px solid rgba(var(--tile-wash), 0.35);
+  box-shadow: 0 3px 10px rgba(var(--tile-wash), 0.15);
+}
+
+/* Quellen in der Kachel */
+.sources {
+  border: 1px dashed rgba(var(--tile-wash), 0.55);
+  border-radius: var(--radius);
+  padding: 1rem 1.3rem;
+  margin: 1.4rem 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.sources h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+.sources ul { margin: 0; padding-left: 1.2rem; }
+.sources li { margin-bottom: 0.4rem; }
+.sources a { color: var(--tile-accent); }
+
+/* Film (falls vorhanden) */
+.card video.film {
+  order: 2;
+  width: 100%;
+  margin-top: 1rem;
+  border: 1px solid rgba(var(--tile-wash), 0.35);
+  border-radius: var(--radius);
+  background: #000;
+  display: block;
+  max-height: 26rem;
+}
+
+/* ---------- Fußzeile ---------- */
+.site-footer {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  padding: 1rem 1rem 2.5rem;
+}
+.site-footer p { margin: 0.2rem 0; }
+.site-footer .credit {
+  font-style: italic;
+  color: var(--wash-accent);
+}
