@@ -7,17 +7,17 @@
   --paper: #fdfcf8;
   --ink: #4b4653;
   --ink-soft: #7a7583;
-  --radius: 12px;
+  --radius: 2px;
 
   /* Gruppen-Waschungen: rgb-Tripel + Pigmentfarbe */
   --wash-rgb: 205, 150, 110;      /* aprikot (Standard) */
-  --wash-accent: #a85a2e;
+  --wash-accent: #9c4d20;
 
   --wash-a-rgb: 130, 170, 195;    /* himmelblau (Gruppe A) */
-  --wash-a-accent: #3d6b85;
+  --wash-a-accent: #2f607d;
 
   --wash-i-rgb: 165, 140, 205;    /* lavendel (Qigong-Kreis) */
-  --wash-i-accent: #63489c;
+  --wash-i-accent: #53378f;
 }
 
 * { box-sizing: border-box; }
@@ -31,10 +31,10 @@ body {
   background-color: var(--paper);
   /* großzügige Aquarell-Waschungen auf dem Blatt */
   background-image:
-    radial-gradient(ellipse at 10% 15%, rgba(215, 165, 120, 0.26) 0%, transparent 42%),
-    radial-gradient(ellipse at 90% 12%, rgba(150, 190, 215, 0.24) 0%, transparent 40%),
-    radial-gradient(ellipse at 12% 82%, rgba(175, 150, 215, 0.22) 0%, transparent 42%),
-    radial-gradient(ellipse at 88% 85%, rgba(225, 160, 135, 0.22) 0%, transparent 40%),
+    radial-gradient(ellipse at 10% 15%, rgba(210, 158, 105, 0.34) 0%, transparent 42%),
+    radial-gradient(ellipse at 90% 12%, rgba(140, 185, 215, 0.32) 0%, transparent 40%),
+    radial-gradient(ellipse at 12% 82%, rgba(168, 140, 215, 0.30) 0%, transparent 42%),
+    radial-gradient(ellipse at 88% 85%, rgba(225, 150, 120, 0.30) 0%, transparent 40%),
     radial-gradient(ellipse at 50% 48%, rgba(255, 255, 255, 0.65) 0%, transparent 70%);
   background-attachment: fixed;
 }
@@ -79,7 +79,7 @@ h1, h2, h3, h4, .num {
 .tile-nav a {
   font-size: 0.78rem;
   text-decoration: none;
-  border-radius: 1rem;
+  border-radius: 2px;
   padding: 0.15rem 0.7rem;
   color: var(--ink);
   background: rgba(var(--wash-rgb), 0.16);
@@ -121,15 +121,15 @@ h1, h2, h3, h4, .num {
 
   display: block;
   margin: 0 0 2.2rem;
-  border-radius: 14px 10px 16px 12px;   /* unregelmäßig, wie ein Aquarellrand */
+  border-radius: 2px;
   padding: 1.4rem 1.6rem 0.6rem;
   color: var(--ink);
   border: 1px solid rgba(var(--tile-wash), 0.28);
   background:
-    radial-gradient(ellipse at 18% 12%, rgba(var(--tile-wash), 0.42) 0%, transparent 52%),
-    radial-gradient(ellipse at 85% 22%, rgba(var(--tile-wash), 0.20) 0%, transparent 46%),
-    radial-gradient(ellipse at 22% 88%, rgba(var(--tile-wash), 0.19) 0%, transparent 50%),
-    radial-gradient(ellipse at 78% 65%, rgba(var(--tile-wash), 0.32) 0%, transparent 48%),
+    radial-gradient(ellipse at 18% 12%, rgba(var(--tile-wash), 0.55) 0%, transparent 52%),
+    radial-gradient(ellipse at 85% 22%, rgba(var(--tile-wash), 0.30) 0%, transparent 46%),
+    radial-gradient(ellipse at 22% 88%, rgba(var(--tile-wash), 0.28) 0%, transparent 50%),
+    radial-gradient(ellipse at 78% 65%, rgba(var(--tile-wash), 0.45) 0%, transparent 48%),
     #fefdf9;
   box-shadow: 0 6px 22px rgba(var(--tile-wash), 0.16);
 }
@@ -176,10 +176,10 @@ h1, h2, h3, h4, .num {
 .kachel .badge {
   font-size: 0.72rem;
   color: var(--ink);
-  border: 1px solid rgba(var(--tile-wash), 0.35);
-  border-radius: 0.8rem;
+  border: 1px solid rgba(var(--tile-wash), 0.45);
+  border-radius: 2px;
   padding: 0.1rem 0.6rem;
-  background: rgba(var(--tile-wash), 0.14);
+  background: rgba(var(--tile-wash), 0.22);
   white-space: nowrap;
 }
 
@@ -190,7 +190,7 @@ h1, h2, h3, h4, .num {
   color: var(--ink-soft);
   background: transparent;
   border: 1px solid rgba(var(--tile-wash), 0.35);
-  border-radius: 0.8rem;
+  border-radius: 2px;
   padding: 0.02rem 0.45rem;
   cursor: pointer;
   opacity: 0.75;
@@ -243,7 +243,7 @@ h1, h2, h3, h4, .num {
   border: 1px solid rgba(var(--tile-wash), 0.4);
   background: rgba(var(--tile-wash), 0.12);
   padding: 0.3rem 1.2rem;
-  border-radius: 1rem;
+  border-radius: 2px;
   transition: background 0.15s;
 }
 .tile-inhalt summary::-webkit-details-marker { display: none; }
@@ -354,16 +354,16 @@ audio {
 .btn {
   display: inline-block;
   padding: 0.4rem 1rem;
-  border-radius: 8px;
+  border-radius: 2px;
   font-size: 0.85rem;
   text-decoration: none;
-  border: 1px solid rgba(var(--tile-wash), 0.4);
+  border: 1px solid rgba(var(--tile-wash), 0.55);
   color: var(--ink);
   background: rgba(255, 255, 255, 0.5);
   transition: background 0.15s, border-color 0.15s;
 }
 .btn:hover {
-  background: rgba(var(--tile-wash), 0.18);
+  background: rgba(var(--tile-wash), 0.32);
   border-color: var(--tile-accent);
 }
 .btn.read {
@@ -396,7 +396,7 @@ audio {
   height: 70vh;
   margin-top: 0.8rem;
   border: 1px solid rgba(var(--tile-wash), 0.35);
-  border-radius: 8px;
+  border-radius: 2px;
   background: #fff;
 }
 
@@ -407,7 +407,7 @@ audio {
 .infographic img {
   max-width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: 2px;
   margin-top: 0.8rem;
   border: 1px solid rgba(var(--tile-wash), 0.35);
   box-shadow: 0 3px 10px rgba(var(--tile-wash), 0.15);
