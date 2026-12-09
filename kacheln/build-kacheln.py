@@ -43,6 +43,10 @@ tab_order = list(dict.fromkeys(re.findall(r'data-work="([^"]+)"', src)))
 # Sektionen liegen als eigene HTML-Dateien im Unterordner extra/,
 # Metadaten (Badges, Akzentfarbe) hier:
 EXTRA_META = {
+    "thermodynamik-information": {
+        "chips": ["Thermodynamik & Information", "Tai Chi"],
+        "group": "grp-a",
+    },
     "pedro-vieira-qft": {
         "chips": ["Pedro Vieira (YouTube)", "Quantum Field Theory"],
         "group": "grp-a",
