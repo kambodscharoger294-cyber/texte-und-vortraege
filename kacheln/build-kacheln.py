@@ -57,6 +57,10 @@ EXTRA_META = {
     },
 }
 
+# ---------- 1c. Ausgeblendete Kacheln ----------
+# Diese Werke werden in der Kachel-UI nicht angezeigt (Kachel + Navi-Link)
+HIDDEN_TILES = {"dssu"}
+
 # ---------- 2. Sektionen aus <main> ----------
 main = src[src.index("<main>") + len("<main>"): src.index("</main>")]
 
@@ -75,6 +79,8 @@ for wid, meta in EXTRA_META.items():
         tab_order.append(wid)
     else:
         print(f"WARNUNG: {f} fehlt")
+
+tab_order = [w for w in tab_order if w not in HIDDEN_TILES]
 
 
 DIV_RE = re.compile(r'<div\b[^>]*>|</div>')
