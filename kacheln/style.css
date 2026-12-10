@@ -66,46 +66,53 @@ h1, h2, h3, h4, .num {
     linear-gradient(90deg, transparent, rgba(205,150,110,.5) 20%, rgba(130,170,195,.5) 55%, rgba(165,140,205,.5) 80%, transparent);
 }
 
-/* ---------- Sprungnavi oben ---------- */
+/* ---------- Sprungnavi: 3 Kacheln ohne Abstand ---------- */
 .tile-nav {
-  max-width: 78rem;
-  margin: 0 auto;
-  padding: 1rem 1rem 0.5rem;
+  margin: 0 0 2.2rem;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+.tile-nav .nav-subkachel {
+  border-radius: 2px;
+  padding: 0.85rem 1.2rem;
+  border: 1px solid rgba(var(--nav-wash), 0.4);
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(var(--nav-wash), 0.55) 0%, transparent 52%),
+    radial-gradient(ellipse at 85% 22%, rgba(var(--nav-wash), 0.30) 0%, transparent 46%),
+    radial-gradient(ellipse at 22% 88%, rgba(var(--nav-wash), 0.28) 0%, transparent 50%),
+    radial-gradient(ellipse at 78% 65%, rgba(var(--nav-wash), 0.45) 0%, transparent 48%),
+    #fefdf9;
+}
+.tile-nav .nav-subkachel + .nav-subkachel { margin-top: 0; }
+.tile-nav .nav-sub-none   { --nav-wash: var(--wash-rgb);   }
+.tile-nav .nav-sub-a      { --nav-wash: var(--wash-a-rgb); }
+.tile-nav .nav-sub-indigo { --nav-wash: var(--wash-i-rgb); }
+.tile-nav .nav-subkachel .nav-chips {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 0.4rem 0.55rem;
 }
 .tile-nav a {
   font-size: 0.78rem;
+  white-space: nowrap;
   text-decoration: none;
-  border-radius: 2px;
-  padding: 0.15rem 0.7rem;
   color: var(--ink);
-  background: rgba(var(--wash-rgb), 0.16);
-  border: 1px solid rgba(var(--wash-rgb), 0.30);
-  transition: background 0.15s, box-shadow 0.15s;
+  border: 1px solid rgba(var(--nav-wash), 0.75);
+  border-radius: 2px;
+  padding: 0.22rem 0.6rem;
+  background-color: rgba(254, 253, 249, 0.6);
+  transition: background-color 0.15s;
 }
 .tile-nav a:hover {
-  background: rgba(var(--wash-rgb), 0.28);
-  box-shadow: 0 2px 8px rgba(var(--wash-rgb), 0.25);
+  background-color: rgba(254, 253, 249, 0.92);
 }
 .tile-nav a.nav-grp-a {
-  background: rgba(var(--wash-a-rgb), 0.16);
-  border-color: rgba(var(--wash-a-rgb), 0.30);
+  border-color: rgba(var(--wash-a-rgb), 0.85);
 }
-.tile-nav a.nav-grp-a:hover {
-  background: rgba(var(--wash-a-rgb), 0.28);
-  box-shadow: 0 2px 8px rgba(var(--wash-a-rgb), 0.25);
-}
-.tile-nav a.nav-grp-indigo {
-  background: rgba(var(--wash-i-rgb), 0.16);
-  border-color: rgba(var(--wash-i-rgb), 0.30);
-}
-.tile-nav a.nav-grp-indigo:hover {
-  background: rgba(var(--wash-i-rgb), 0.28);
-  box-shadow: 0 2px 8px rgba(var(--wash-i-rgb), 0.25);
-}
+.tile-nav a.nav-grp-a:hover { background-color: rgba(254, 253, 249, 0.92); }
 
 /* ---------- Kachel-Raster: eine Spalte über die Seitenbreite, mit Rand ---------- */
 .kacheln {

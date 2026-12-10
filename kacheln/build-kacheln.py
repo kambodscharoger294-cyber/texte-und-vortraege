@@ -59,7 +59,7 @@ EXTRA_META = {
 
 # ---------- 1c. Ausgeblendete Kacheln ----------
 # Diese Werke werden in der Kachel-UI nicht angezeigt (Kachel + Navi-Link)
-HIDDEN_TILES = {"dssu"}
+HIDDEN_TILES = {"dssu", "fundamental-energy", "energy-process"}
 
 # ---------- 2. Sektionen aus <main> ----------
 main = src[src.index("<main>") + len("<main>"): src.index("</main>")]
@@ -81,6 +81,11 @@ for wid, meta in EXTRA_META.items():
         print(f"WARNUNG: {f} fehlt")
 
 tab_order = [w for w in tab_order if w not in HIDDEN_TILES]
+
+# Gruppend-Übersteuerung: Werk in anderen Block legen (Farbe + Navi)
+GROUP_OVERRIDE = {"heartsutra": ""}   # Heart Sutra -> Block 2 (Buddhismus)
+for _w, _g in GROUP_OVERRIDE.items():
+    GROUPS[_w] = _g
 
 
 DIV_RE = re.compile(r'<div\b[^>]*>|</div>')
@@ -208,16 +213,47 @@ missing = [w for w in tab_order if w not in sections]
 if missing:
     print("WARNUNG, keine Sektion gefunden für:", missing)
 
-# ---------- 3. Sprungnavi ----------
-nav_items = []
-for wid in tab_order:
+# ---------- 3. Sprungnavi (nach Gruppen sortiert: Physik, Buddhismus, Tai Chi) ----------
+# Links, die innerhalb ihres Naviblocks nach hinten rücken
+NAV_TAIL = {"heat", "inventing-temperature"}
+
+def group_rank(wid):
+    g = GROUPS.get(wid, "")
+    if g == "grp-a":
+        return 0      # Physik-Papers
+    if g == "":
+        return 1      # Buddhismus / Quelltexte
+    return 2          # Tai Chi & Qigong
+
+# Gezielte Positionen innerhalb des eigenen Naviblocks (1-basiert)
+NAV_POSITION = {"dzogchen": 2, "heartsutra": 1, "self-evidencing-agent": 8, "p-versus-np": 9}   # 2.2, 2.1; Block 1: Self-Evidencing -> 8, P vs. NP -> 9
+
+nav_order = [w for w in tab_order if w in sections]  # Kacheln bleiben unsortiert
+nav_order = sorted(nav_order, key=lambda w: (group_rank(w), 1 if w in NAV_TAIL else 0))
+
+# Positionswünsche anwenden: Element aus dem Block nehmen, an neuer Stelle einfuegen
+for wid, pos in sorted(NAV_POSITION.items(), key=lambda kv: -kv[1]):   # absteigend: Einschieben verschiebt niedrigere Positionen nicht
+    if wid not in nav_order:
+        continue
+    nav_order.remove(wid)
+    g = group_rank(wid)
+    start = next(i for i, w in enumerate(nav_order) if group_rank(w) == g)
+    nav_order.insert(start + pos - 1, wid)
+
+nav_blocks = {0: [], 1: [], 2: []}   # 0=Physik, 1=Buddhismus, 2=Tai Chi
+for wid in nav_order:
     if wid not in sections:
         continue
     title_m = re.search(r"<h2>(.*?)</h2>", sections[wid], re.S)
     title = title_m.group(1) if title_m else wid
     title = re.sub(r"<span[^>]*>.*?</span>", "", title, flags=re.S).strip()
-    nav_items.append(f'<a href="#tile-{wid}" class="nav-{GROUPS.get(wid) or "none"}">{title}</a>')
-tile_nav = "\n".join(nav_items)
+    blk = group_rank(wid)
+    nav_blocks[blk].append(f'<a href="#tile-{wid}" class="nav-{GROUPS.get(wid) or "none"}">{title}</a>')
+tile_nav = "\n".join(
+    '<div class="nav-subkachel nav-sub-' + {0: 'a', 1: 'none', 2: 'indigo'}[blk] + '">\n'
+    + '<div class="nav-chips">\n' + "\n".join(items) + '\n</div>\n</div>'
+    for blk, items in nav_blocks.items() if items
+)
 
 # ---------- 4. Subtab-Logik ----------
 subtab_js = """
