@@ -94,6 +94,35 @@ PANEL_RE = re.compile(r'<div class="lang-panel(?: active)?" data-lang="(\w+)">')
 INHALT_LABEL = {"de": "Inhalt anzeigen", "en": "Show contents"}
 
 
+def extract_top_level_sources(html: str):
+    """Entfernt Sektions-Quellenbloecke (ausserhalb der Sprachbloecke) und
+    liefert sie als String zurueck (leer, wenn keine gefunden)."""
+    out = []
+    i = 0
+    found = ""
+    while i < len(html):
+        m = re.search(r'<div class="sources">', html[i:])
+        if not m:
+            out.append(html[i:])
+            break
+        start = i + m.start()
+        out.append(html[i:start])
+        # passendes </div> per Tiefe suchen
+        depth = 0
+        end = len(html)
+        for t in DIV_RE.finditer(html, start):
+            if t.group(0).startswith("<div"):
+                depth += 1
+            else:
+                depth -= 1
+                if depth == 0:
+                    end = t.end()
+                    break
+        found += html[start:end] + "\n"
+        i = end
+    return "".join(out), found
+
+
 def wrap_inhalt(block_html: str, lang: str) -> str:
     """Klappt in einem Sprachblock alles unterhalb des Abstracts ein."""
     label = INHALT_LABEL.get(lang, INHALT_LABEL["en"])
@@ -164,6 +193,20 @@ def rebuild_section(section_html: str, wid: str) -> str:
     parts = split_lang_blocks(s)
     blocks = [(lang, html) for kind, lang, html in parts if kind == "block"]
 
+    # c0) Quellen, die hinter den Sprachblöcken auf Sektionsebene liegen,
+    #     in jeden Sprachblock uebernehmen, damit sie hinter "Inhalt anzeigen"
+    #     landen (wie bei den anderen Kacheln)
+    shared_sources = ""
+    if blocks:
+        fixed_parts = []
+        for kind, lang, html in parts:
+            if kind == "text":
+                html, found = extract_top_level_sources(html)
+                if found:
+                    shared_sources += found
+            fixed_parts.append((kind, lang, html))
+        parts = fixed_parts
+
     multi = len(blocks) > 1
     if multi:
         # Deutsch zuerst, als Standard aktiv
@@ -178,6 +221,11 @@ def rebuild_section(section_html: str, wid: str) -> str:
             html = re.sub(r'^\s*<div class="lang-panel(?: active)?" data-lang="\w+">',
                           f'<div class="lang-block lang-{lang}{active}" data-lang="{lang}">',
                           html, count=1)
+            if shared_sources:
+                # Quellen vor das schliessende </div> des Sprachblocks setzen
+                stripped = html.rstrip()
+                idx = stripped.rfind("</div>")
+                html = stripped[:idx] + shared_sources + stripped[idx:]
             html = wrap_inhalt(html, lang)
             out.append(html)
     s = "".join(out)
@@ -303,6 +351,24 @@ document.querySelectorAll('.kachel').forEach(function (kachel) {
     : kachel.insertBefore(btn, kachel.querySelector('.lang-subtabs') || kachel.firstElementChild.nextSibling);
 });
 
+// Schriftgröße: A− / A+ (Stufen, in localStorage gemerkt)
+(function () {
+  var STEPS = [0.8, 0.9, 1, 1.1, 1.25, 1.4, 1.6];
+  var KEY = 'font-scale-step';
+  var minus = document.getElementById('font-minus');
+  var plus = document.getElementById('font-plus');
+  var i = parseInt(localStorage.getItem(KEY), 10);
+  if (isNaN(i) || i < 0 || i >= STEPS.length) i = 2;
+  function apply() {
+    document.documentElement.style.fontSize = (STEPS[i] * 100) + '%';
+    minus.disabled = (i === 0);
+    plus.disabled = (i === STEPS.length - 1);
+  }
+  minus.addEventListener('click', function () { if (i > 0) { i--; apply(); try { localStorage.setItem(KEY, i); } catch (e) {} } });
+  plus.addEventListener('click', function () { if (i < STEPS.length - 1) { i++; apply(); try { localStorage.setItem(KEY, i); } catch (e) {} } });
+  apply();
+})();
+
 """
 
 html = f"""<!DOCTYPE html>
@@ -315,6 +381,11 @@ html = f"""<!DOCTYPE html>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<div class="font-controls" role="group" aria-label="Schriftgröße anpassen">
+  <button id="font-minus" type="button" aria-label="Schrift verkleinern" title="Schrift verkleinern">A−</button>
+  <button id="font-plus" type="button" aria-label="Schrift vergrößern" title="Schrift vergrößern">A+</button>
+</div>
 
 <header class="site-header">
   <h1>Texte &amp; Vorträge</h1>

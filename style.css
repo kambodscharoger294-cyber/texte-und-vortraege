@@ -449,3 +449,26 @@ audio {
   display: block;
   max-height: 26rem;
 }
+
+/* ---------- Schriftgröße (A− / A+) ---------- */
+.font-controls {
+  position: fixed;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 60;
+  display: flex;
+  gap: 0.25rem;
+}
+.font-controls button {
+  font-family: inherit;
+  font-size: 0.85rem;
+  line-height: 1;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(247, 241, 225, 0.88);
+  color: var(--ink);
+  cursor: pointer;
+}
+.font-controls button:hover { background: var(--paper-card); }
+.font-controls button:disabled { opacity: 0.4; cursor: default; }

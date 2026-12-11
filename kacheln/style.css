@@ -462,3 +462,26 @@ audio {
   font-style: italic;
   color: var(--wash-accent);
 }
+
+/* ---------- Schriftgröße (A− / A+) ---------- */
+.font-controls {
+  position: fixed;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 60;
+  display: flex;
+  gap: 0.25rem;
+}
+.font-controls button {
+  font-family: inherit;
+  font-size: 0.85rem;
+  line-height: 1;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid rgba(75, 70, 83, 0.35);
+  border-radius: var(--radius);
+  background: rgba(253, 252, 248, 0.88);
+  color: var(--ink);
+  cursor: pointer;
+}
+.font-controls button:hover { background: #fff; }
+.font-controls button:disabled { opacity: 0.4; cursor: default; }
