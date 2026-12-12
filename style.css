@@ -1,15 +1,15 @@
-/* Papier-Look nach dem Vorbild der Kurs-PDFs:
-   gealtertes Papier, schiefergraue Serifen, dünne Bernstein-Akzente */
+/* Zeitungspapier-Look: Recyclingpapier in Grau, Druckerschwärze,
+   Graphit-Akzente – keine Farbwäschen mehr */
 
 :root {
-  --paper: #f1e9d6;
-  --paper-card: #f7f1e1;
-  --paper-dark: #e9dfc8;
-  --ink: #4d5563;
-  --ink-soft: #6f7684;
-  --amber: #c98a2d;
-  --amber-soft: #e3b664;
-  --line: #d9cba6;
+  --paper: #e9e7e0;
+  --paper-card: #efede6;
+  --paper-dark: #dedbd2;
+  --ink: #2e2c28;
+  --ink-soft: #5f5b52;
+  --amber: #4a463e;        /* Akzent: Graphit (ehem. Bernstein) */
+  --amber-soft: #8f8a7f;   /* Akzent hell: Steingrau */
+  --line: #c9c5ba;
   --radius: 6px;
 }
 
@@ -22,12 +22,7 @@ body {
   font-weight: 400;
   line-height: 1.6;
   background-color: var(--paper);
-  background-image:
-    radial-gradient(ellipse at 12% 8%,  rgba(160,130,80,0.10) 0%, transparent 45%),
-    radial-gradient(ellipse at 88% 15%, rgba(160,130,80,0.09) 0%, transparent 40%),
-    radial-gradient(ellipse at 20% 85%, rgba(140,110,70,0.10) 0%, transparent 45%),
-    radial-gradient(ellipse at 80% 90%, rgba(140,110,70,0.08) 0%, transparent 40%),
-    radial-gradient(ellipse at 50% 45%, rgba(255,250,235,0.5) 0%, transparent 60%);
+  /* Zeitungspapier: flach, ohne Verläufe */
   background-attachment: fixed;
 }
 
@@ -51,14 +46,16 @@ h1, h2, h3, .num {
   margin: 0.5rem 0 0;
   font-size: 1rem;
 }
-/* dünne Bernstein-Linie wie im Vorbild */
+/* Doppellinie wie eine Zeitungsmasthead */
 .site-header h1::after {
   content: "";
   display: block;
-  width: 11rem;
-  height: 2px;
+  width: 16rem;
+  max-width: 70%;
+  height: 4px;
   margin: 0.9rem auto 0;
-  background: linear-gradient(90deg, transparent, var(--amber), transparent);
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
 }
 
 main {
@@ -80,7 +77,7 @@ main {
   width: 7rem;
   height: 1px;
   margin: 0.8rem auto 0;
-  background: linear-gradient(90deg, transparent, var(--amber-soft), transparent);
+  background: var(--ink-soft);
 }
 .byline {
   display: block;
@@ -100,14 +97,14 @@ main {
   margin: 0.5rem 1rem 0;
 }
 .work-tabs .tab {
-  /* Filmstreifen-Ton: warm (Gruppe B, Standard) */
-  --film-bg: #2b2723;
-  --film-hover: #35302a;
-  --film-accent: var(--amber);
-  --film-glow: rgba(201, 138, 45, 0.35);
-  --film-src: rgba(241, 233, 214, 0.08);
-  --film-text: rgba(241, 233, 214, 0.72);
-  --film-text-bright: var(--paper-card);
+  /* Filmstreifen-Ton: Tintenschwarz (wie Zeitungsdruck) – alle Gruppen gleich */
+  --film-bg: #2a2824;
+  --film-hover: #38352f;
+  --film-accent: var(--paper);
+  --film-glow: rgba(233, 231, 224, 0.28);
+  --film-src: rgba(233, 231, 224, 0.10);
+  --film-text: rgba(233, 231, 224, 0.72);
+  --film-text-bright: #f2f0e9;
   border: 1px solid rgba(0, 0, 0, 0.45);
   background: var(--film-bg);
   padding: 1.05rem 1.3rem;
@@ -118,25 +115,25 @@ main {
   font-family: inherit;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
-/* Gruppe A: warmes Orange auf demselben Filmstreifen */
+/* Gruppe A: gleicher Filmstreifen – nur Tonale Abstufung */
 .work-tabs .tab.grp-a {
-  --film-bg: #57301a;
-  --film-hover: #653a20;
-  --film-accent: #e8842c;
-  --film-glow: rgba(232, 132, 44, 0.4);
-  --film-src: rgba(240, 200, 160, 0.14);
-  --film-text: rgba(250, 240, 228, 0.78);
-  --film-text-bright: #fdf6ec;
+  --film-bg: #232120;
+  --film-hover: #302d2b;
+  --film-accent: var(--paper);
+  --film-glow: rgba(233, 231, 224, 0.28);
+  --film-src: rgba(233, 231, 224, 0.10);
+  --film-text: rgba(233, 231, 224, 0.72);
+  --film-text-bright: #f2f0e9;
 }
-/* Gruppe Indigo: tiefes Violett-Indigo auf demselben Filmstreifen */
+/* Gruppe Indigo: gleicher Filmstreifen – nur Tonale Abstufung */
 .work-tabs .tab.grp-indigo {
-  --film-bg: #2b2242;
-  --film-hover: #352b52;
-  --film-accent: #9a7fd4;
-  --film-glow: rgba(154, 127, 212, 0.38);
-  --film-src: rgba(180, 160, 220, 0.12);
-  --film-text: rgba(230, 226, 245, 0.72);
-  --film-text-bright: #efeaf7;
+  --film-bg: #302e2b;
+  --film-hover: #3d3a36;
+  --film-accent: var(--paper);
+  --film-glow: rgba(233, 231, 224, 0.28);
+  --film-src: rgba(233, 231, 224, 0.10);
+  --film-text: rgba(233, 231, 224, 0.72);
+  --film-text-bright: #f2f0e9;
 }
 /* Super 8: Perforationsloecher oben und unten */
 .work-tabs .tab::before,
@@ -178,7 +175,7 @@ main {
   font-size: 0.58rem;
   font-weight: 600;
   letter-spacing: 0.06em;
-  color: rgba(241, 233, 214, 0.55);
+  color: rgba(233, 231, 224, 0.7);
   margin-left: 0.35rem;
   vertical-align: middle;
 }
@@ -203,9 +200,9 @@ main {
   font-size: 0.7rem;
   font-weight: 400;
   font-style: normal;
-  padding: 0.08rem 0.5rem;
-  border-radius: 0.6rem;
-  background: var(--film-src);
+  padding: 0;
+  border-radius: 0;
+  background: none;
 }
 .work-tabs .tab-src svg {
   width: 1.25em;
@@ -280,7 +277,7 @@ figure.portrait img {
   width: 100%;
   border-radius: var(--radius);
   border: 1px solid var(--line);
-  box-shadow: 0 3px 12px rgba(60, 50, 35, 0.18);
+  box-shadow: 0 3px 12px rgba(40, 38, 34, 0.18);
 }
 figure.portrait figcaption {
   margin-top: 0.45rem;
@@ -305,7 +302,7 @@ figure.portrait figcaption {
   border-radius: var(--radius);
   padding: 1.4rem 1.6rem;
   margin-bottom: 1.4rem;
-  box-shadow: 0 2px 6px rgba(90, 70, 30, 0.08);
+  box-shadow: 0 2px 6px rgba(40, 38, 34, 0.10);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -343,22 +340,22 @@ audio {
 }
 .btn {
   display: inline-block;
-  padding: 0.4rem 1rem;
-  border-radius: 4px;
+  padding: 0.02em 0.3em;
+  border-radius: 2px;
   font-size: 0.88rem;
-  text-decoration: none;
-  border: 1px solid var(--line);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+  border: none;
   color: var(--ink);
-  background: transparent;
-  transition: background 0.15s, border-color 0.15s;
+  background: rgba(110, 106, 96, 0.20);
+  transition: color 0.15s;
 }
-.btn:hover { background: var(--paper-dark); border-color: var(--amber); }
+.btn:hover { color: var(--amber); }
 .btn.read {
-  background: var(--ink);
-  color: var(--paper-card);
-  border-color: var(--ink);
+  color: var(--ink);
 }
-.btn.read:hover { background: var(--ink-soft); border-color: var(--ink-soft); }
+.btn.read:hover { color: var(--amber); }
 
 /* Standalone (nummernloses PDF) */
 .card.standalone { border-left: 3px solid var(--amber); }
@@ -375,6 +372,10 @@ audio {
   cursor: pointer;
   color: var(--ink-soft);
   font-size: 0.92rem;
+  padding: 0.02em 0.3em;
+  border-radius: 2px;
+  background: rgba(110, 106, 96, 0.20);
+  display: inline-block;
 }
 .pdf-view summary:hover,
 .infographic summary:hover { color: var(--ink); }
@@ -402,7 +403,7 @@ audio {
   border-radius: 4px;
   margin-top: 0.8rem;
   border: 1px solid var(--line);
-  box-shadow: 0 2px 6px rgba(90, 70, 30, 0.10);
+  box-shadow: 0 2px 6px rgba(40, 38, 34, 0.10);
 }
 
 /* Quellen */
@@ -422,7 +423,18 @@ audio {
 }
 .sources ul { margin: 0; padding-left: 1.2rem; }
 .sources li { margin-bottom: 0.4rem; }
-.sources a { color: var(--amber); }
+.sources a {
+  color: var(--amber);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+  /* einheitlich die hellere Hintergrund-Variante (wie ungerade Navi-Links) */
+  padding: 0.02em 0.3em;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background: rgba(110, 106, 96, 0.20);
+}
 
 .site-footer {
   text-align: center;
@@ -466,7 +478,7 @@ audio {
   padding: 0.35rem 0.6rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: rgba(247, 241, 225, 0.88);
+  background: rgba(239, 237, 230, 0.92);
   color: var(--ink);
   cursor: pointer;
 }
